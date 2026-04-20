@@ -57,7 +57,6 @@ export default function Dashboard() {
 
         setMyCourses(myData);
         setRecommendedCourses(recData);
-
         setDisplayedCourses(recData.slice(0, itemsPerLoad));
         setHasMore(recData.length > itemsPerLoad);
       } catch (error) {
@@ -92,6 +91,8 @@ export default function Dashboard() {
     );
   }
 
+  const isMyCoursesEmpty = myCourses.length === 0;
+
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <Header user={user} />
@@ -104,21 +105,41 @@ export default function Dashboard() {
       </div>
 
       <main className="flex-1 max-w-7xl mx-auto px-6 py-10">
-        <div className="flex items-center gap-5 mb-10">
-          <div className="w-20 h-20 rounded-2xl overflow-hidden border-4 border-white shadow-md">
-            <Image
-              src={user?.avatar || "https://i.pravatar.cc/150?u=waroengkuy"}
-              alt={user?.name || ""}
-              width={80}
-              height={80}
-              className="object-cover"
-            />
+        <div className="mb-10">
+          <div className="flex items-center gap-5 mb-8">
+            <div className="w-20 h-20 rounded-2xl overflow-hidden border-4 border-white shadow-md">
+              <Image
+                src={user?.avatar || "https://i.pravatar.cc/150?u=waroengkuy"}
+                alt={user?.name || ""}
+                width={80}
+                height={80}
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <h1 className="text-3xl font-semibold text-gray-900">
+                {user?.name}
+              </h1>
+              <p className="text-gray-600 mt-1">{user?.bio}</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-3xl font-semibold text-gray-900">
-              {user?.name}
-            </h1>
-            <p className="text-gray-600 mt-1">{user?.bio}</p>
+
+          <div className="flex border-b">
+            <button className="px-8 py-4 font-medium text-blue-600 border-b-4 border-blue-600">
+              Dashboard
+            </button>
+            <button
+              onClick={() => router.push("/courses")}
+              className="px-8 py-4 font-medium text-gray-500 hover:text-gray-700 transition-colors"
+            >
+              Daftar kursus
+            </button>
+            <button
+              onClick={() => router.push("/profile")}
+              className="px-8 py-4 font-medium text-gray-500 hover:text-gray-700 transition-colors"
+            >
+              Profil saya
+            </button>
           </div>
         </div>
 
@@ -154,78 +175,95 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="mb-14">
+        <div className="mb-16">
           <h2 className="text-2xl font-semibold mb-6">
             Kursus saya ({myCourses.length})
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {myCourses.map((course) => {
-              const isCompleted = course.progress === 100;
-              const isNotStarted =
-                course.progress === 0 || course.progress === undefined;
+          {isMyCoursesEmpty ? (
+            <div className="bg-white rounded-3xl p-16 text-center border">
+              <div className="mx-auto w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-6 text-5xl">
+                📚
+              </div>
+              <h3 className="text-xl font-semibold mb-3">
+                Belum ada kursus yang diikuti
+              </h3>
+              <p className="text-gray-500 mb-8">
+                Tambah kursus di daftar kursus
+              </p>
+              <button
+                onClick={() => router.push("/courses")}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-3.5 rounded-2xl font-medium transition"
+              >
+                Tambah Kursus
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {myCourses.map((course) => {
+                const isCompleted = course.progress === 100;
+                const isNotStarted =
+                  course.progress === 0 || course.progress === undefined;
 
-              return (
-                <div
-                  key={course.id}
-                  className="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300"
-                >
-                  <Image
-                    src={course.thumbnail}
-                    alt={course.title}
-                    width={400}
-                    height={220}
-                    className="w-full h-52 object-cover"
-                  />
+                return (
+                  <div
+                    key={course.id}
+                    className="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300"
+                  >
+                    <Image
+                      src={course.thumbnail}
+                      alt={course.title}
+                      width={400}
+                      height={220}
+                      className="w-full h-52 object-cover"
+                    />
+                    <div className="p-6">
+                      <h3 className="font-semibold leading-tight mb-1">
+                        {course.title}
+                      </h3>
+                      <p className="text-sm text-gray-500 mb-6">
+                        {course.instructor}
+                      </p>
 
-                  <div className="p-6">
-                    <h3 className="font-semibold text-[15.5px] leading-tight mb-2 line-clamp-2">
-                      {course.title}
-                    </h3>
-                    <p className="text-sm text-gray-500 mb-6 line-clamp-2">
-                      {course.instructor}
-                    </p>
-
-                    {course.progress !== undefined && (
-                      <div className="mb-7">
-                        <div className="flex justify-between text-xs text-gray-600 mb-1.5">
-                          <span>Progress</span>
-                          <span className="font-medium">
-                            {course.progress}%
-                          </span>
+                      {course.progress !== undefined && (
+                        <div className="mb-6">
+                          <div className="flex justify-between text-xs mb-1.5">
+                            <span>Progress</span>
+                            <span className="font-medium">
+                              {course.progress}%
+                            </span>
+                          </div>
+                          <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                            <div
+                              className={`h-full rounded-full ${isCompleted ? "bg-emerald-500" : "bg-blue-600"}`}
+                              style={{ width: `${course.progress}%` }}
+                            />
+                          </div>
                         </div>
-                        <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full transition-all ${
-                              isCompleted ? "bg-emerald-500" : "bg-blue-600"
-                            }`}
-                            style={{ width: `${course.progress}%` }}
-                          />
-                        </div>
+                      )}
+
+                      <div className="space-y-3">
+                        <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-2xl text-sm font-medium transition">
+                          {isNotStarted ? "Mulai Kursus" : "Lanjutkan Kursus"}
+                        </button>
+
+                        <button
+                          disabled={!isCompleted}
+                          className={`w-full py-3 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 transition-all ${
+                            isCompleted
+                              ? "bg-gray-100 hover:bg-gray-200 text-gray-700"
+                              : "bg-gray-100 text-gray-400 cursor-not-allowed"
+                          }`}
+                        >
+                          ⬇️ Download Sertifikat
+                        </button>
                       </div>
-                    )}
-
-                    <div className="space-y-3">
-                      <button className="w-full py-3.5 rounded-2xl text-sm font-medium text-white transition-all active:scale-[0.985] bg-blue-600 hover:bg-blue-700">
-                        {isNotStarted ? "Mulai Kursus" : "Lanjutkan Kursus"}
-                      </button>
-
-                      <button
-                        disabled={!isCompleted}
-                        className={`w-full py-3.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-2 transition-all ${
-                          isCompleted
-                            ? "bg-gray-100 hover:bg-gray-200 text-gray-700 active:scale-[0.985] border border-gray-300"
-                            : "bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200"
-                        }`}
-                      >
-                        <span>⬇️</span> Download Sertifikat
-                      </button>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div>
@@ -253,7 +291,6 @@ export default function Dashboard() {
                   <h3 className="font-semibold text-base leading-tight mb-3 line-clamp-2 min-h-[44px]">
                     {course.title}
                   </h3>
-
                   <p className="text-sm text-gray-500 mb-8 line-clamp-2 flex-1">
                     {course.instructor}
                   </p>

@@ -39,13 +39,14 @@ export const mockMyCourses = [
   },
 ];
 
-export const mockRecommendations = [
+export const mockAllCourses = [
   {
     id: "r1",
     title: "Belajar 3D Modelling dengan Blender",
     instructor: "5. Perkenalan dengan rigging",
     thumbnail: "https://picsum.photos/id/133/400/250",
     category: "Desain",
+    level: "Intermediate",
   },
   {
     id: "r2",
@@ -53,6 +54,7 @@ export const mockRecommendations = [
     instructor: "3. Belajar variable",
     thumbnail: "https://picsum.photos/id/180/400/250",
     category: "IT",
+    level: "Beginner",
   },
   {
     id: "r3",
@@ -60,6 +62,7 @@ export const mockRecommendations = [
     instructor: "10. Perkenalan vertex",
     thumbnail: "https://picsum.photos/id/201/400/250",
     category: "Desain",
+    level: "Advanced",
   },
   {
     id: "r4",
@@ -67,6 +70,7 @@ export const mockRecommendations = [
     instructor: "2. Jenis jenis diagram",
     thumbnail: "https://picsum.photos/id/251/400/250",
     category: "Visualisasi data",
+    level: "Intermediate",
   },
   {
     id: "r5",
@@ -74,6 +78,7 @@ export const mockRecommendations = [
     instructor: "4. Advanced Prototyping",
     thumbnail: "https://picsum.photos/id/160/400/250",
     category: "Desain",
+    level: "Intermediate",
   },
   {
     id: "r6",
@@ -81,5 +86,22 @@ export const mockRecommendations = [
     instructor: "8. Regression & Classification",
     thumbnail: "https://picsum.photos/id/201/400/250",
     category: "IT",
+    level: "Beginner",
+  },
+  {
+    id: "r7",
+    title: "Manajemen Proyek dengan Excel",
+    instructor: "10. Belajar pivot table",
+    thumbnail: "https://picsum.photos/id/180/400/250",
+    category: "Bisnis",
+    level: "Beginner",
+  },
+  {
+    id: "r8",
+    title: "Desain Furniture dengan Sketch Up",
+    instructor: "4. Perkenalan sketch up warehouse",
+    thumbnail: "https://picsum.photos/id/133/400/250",
+    category: "Desain",
+    level: "Intermediate",
   },
 ];
